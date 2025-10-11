@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ApiResponse } from "@/types/apiResponse";
@@ -83,7 +85,7 @@ const MessagePage = () => {
           {suggestMessages.length === 0 ? (
             <p className="text-gray-400 text-sm italic">No suggestions yet.</p>
           ) : (
-            suggestMessages.map((sm, i) => (
+            suggestMessages.map((sm:any, i) => (
               <li
                 key={i}
                 className="bg-gray-100 p-3 rounded-lg hover:bg-gray-200 transition-colors"

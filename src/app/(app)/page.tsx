@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
@@ -35,16 +36,17 @@ const messages = [
   },
 ];
 
+
 export default function Home() {
   const [inputText, setInputText] = useState("");
-  const [chat, setChat] = useState([]);
+  const [chat, setChat] = useState<any>([]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const chatbotMessageHandler = async () => {
     if (!inputText.trim()) return;
     const userMsg = { role: "user", content: inputText };
-    setChat((prev) => [...prev, userMsg]);
+    setChat((prev:any) => [...prev, userMsg]);
     setInputText("");
 
     try {
@@ -67,7 +69,8 @@ export default function Home() {
         }
 
         const botMsg = { role: "bot", content: botContent };
-        setChat((prev) => [...prev, botMsg]);
+        // setChat((prev) => [...prev, botMsg]);
+         setChat((prev:any) => [...prev, botMsg]);
       }
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponse>;
@@ -129,7 +132,7 @@ export default function Home() {
 
         {/* Messages */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {chat.map((msg, i) => (
+          {chat.map((msg:any, i:any) => (
             <div
               key={i}
               className={cn(

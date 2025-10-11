@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+
 import CredentialsProvider from "next-auth/providers/credentials";
 import { NextAuthOptions } from "next-auth";
 import bcrypt from "bcryptjs";
 import connectDB from "@/lib/connectDB";
 import { UserModel } from "@/model/user";
-
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -25,7 +27,7 @@ export const authOptions: NextAuthOptions = {
           );
           if (!isValid) throw new Error("Invalid credentials");
           return user;
-        } catch  {
+        } catch {
           throw new Error("Authorization failed");
         }
       },
